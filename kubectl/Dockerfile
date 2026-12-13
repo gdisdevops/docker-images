@@ -1,6 +1,6 @@
 FROM alpine:latest
 
-ARG KUBECTL_VERSION=1.35.11
+ARG KUBECTL_VERSION=1.37.4
 
 USER root
 
