@@ -5,20 +5,20 @@ USER root
 ARG TARGETARCH
 
 ARG VAULT_VERSION=1.21.4
-ARG PACKER_VERSION=1.15.3
-ARG TERRAFORM_1_VERSION=1.15.8
-ARG KUBECTL_VERSION=1.35.9
-ARG HELM_VERSION=4.3.1
+ARG PACKER_VERSION=1.16.3
+ARG TERRAFORM_1_VERSION=1.17.3
+ARG KUBECTL_VERSION=1.38.0
+ARG HELM_VERSION=4.3.3
 ARG ANSIBLE_VERSION=11.13.0
-ARG C3X_VERSION=0.3.4
-ARG COSIGN_VERSION=2.6.4
+ARG C3X_VERSION=0.3.21
+ARG COSIGN_VERSION=2.6.6
 ARG SENTRY_CLI_VERSION=2.58.6
-ARG CHECKOV_VERSION=3.3.8
-ARG VAULT_CRD_RENDERER_VERSION=1.0.8
+ARG CHECKOV_VERSION=3.4.15
+ARG VAULT_CRD_RENDERER_VERSION=1.0.10
 ARG PIP_HVAC_VERSION=2.4.0
-ARG KYVERNO_CLI_VERSION=1.19.2
+ARG KYVERNO_CLI_VERSION=1.20.0
 ARG NIXOS_CHANNEL=nixos-25.11
-ARG TENV_VERSION=4.15.1
+ARG TENV_VERSION=4.16.9
 
 ENV PIP_BREAK_SYSTEM_PACKAGES=1
 
@@ -28,32 +28,33 @@ RUN mkdir -p /etc/nix && echo "sandbox = false" >> /etc/nix/nix.conf
 RUN echo "filter-syscalls = false" >> /etc/nix/nix.conf
 
 RUN set -eux; \
-  apk upgrade --no-cache && \
-  apk add --no-cache \
-  curl \
-  ca-certificates \
-  gnupg \
-  openssh \
-  git \
-  unzip \
-  tar \
-  libffi-dev \
-  jq \
-  yq \
-  xxd \
-  xz \
-  python3 \
-  py3-pip \
-  aws-cli \
-  gcompat \
-  bash \
-  findutils \
-  coreutils \
-  nix; \
-  # Optional: Add PostgreSQL client if available in Alpine repos
-  apk add --no-cache postgresql-client; \
-  # Clean up
-  rm -rf /var/cache/apk/*
+    apk upgrade --no-cache && \
+    apk add --no-cache \
+        curl \
+        ca-certificates \
+        gnupg \
+        openssh \
+        git \
+        unzip \
+        tar \
+        libffi-dev \
+        jq \
+        yq \
+        xxd \
+        xz \
+        python3 \
+        py3-pip \
+        aws-cli \
+        gcompat \
+        bash \
+        findutils \
+        coreutils \
+        postgresql-client && \
+    apk add --no-cache \
+        --repository="https://dl-cdn.alpinelinux.org/alpine/edge/main" \
+        --repository="https://dl-cdn.alpinelinux.org/alpine/edge/community" \
+        nix && \
+    rm -rf /var/cache/apk/*
 
 RUN set -eux; \
   ARCH="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"; \
