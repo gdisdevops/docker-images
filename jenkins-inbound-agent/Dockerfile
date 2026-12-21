@@ -28,32 +28,33 @@ RUN mkdir -p /etc/nix && echo "sandbox = false" >> /etc/nix/nix.conf
 RUN echo "filter-syscalls = false" >> /etc/nix/nix.conf
 
 RUN set -eux; \
-  apk upgrade --no-cache && \
-  apk add --no-cache \
-  curl \
-  ca-certificates \
-  gnupg \
-  openssh \
-  git \
-  unzip \
-  tar \
-  libffi-dev \
-  jq \
-  yq \
-  xxd \
-  xz \
-  python3 \
-  py3-pip \
-  aws-cli \
-  gcompat \
-  bash \
-  findutils \
-  coreutils \
-  nix; \
-  # Optional: Add PostgreSQL client if available in Alpine repos
-  apk add --no-cache postgresql-client; \
-  # Clean up
-  rm -rf /var/cache/apk/*
+    apk upgrade --no-cache && \
+    apk add --no-cache \
+        curl \
+        ca-certificates \
+        gnupg \
+        openssh \
+        git \
+        unzip \
+        tar \
+        libffi-dev \
+        jq \
+        yq \
+        xxd \
+        xz \
+        python3 \
+        py3-pip \
+        aws-cli \
+        gcompat \
+        bash \
+        findutils \
+        coreutils \
+        postgresql-client && \
+    apk add --no-cache \
+        --repository="https://alpinelinux.org/alpine/edge/main" \
+        --repository="https://alpinelinux.org/alpine/edge/community" \
+        nix && \
+    rm -rf /var/cache/apk/*
 
 RUN set -eux; \
   ARCH="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"; \
