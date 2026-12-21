@@ -51,8 +51,8 @@ RUN set -eux; \
         coreutils \
         postgresql-client && \
     apk add --no-cache \
-        --repository="https://alpinelinux.org/alpine/edge/main" \
-        --repository="https://alpinelinux.org/alpine/edge/community" \
+        --repository="https://dl-cdn.alpinelinux.org/alpine/edge/main" \
+        --repository="https://dl-cdn.alpinelinux.org/alpine/edge/community" \
         nix && \
     rm -rf /var/cache/apk/*
 
